@@ -4,8 +4,7 @@
 
 using namespace std;
 
-map<string, string> contacts; 
-
+map<string, string> contacts;  
 void addContact() {
     string name, phone;
     cout << "Name: ";
@@ -20,14 +19,51 @@ void addContact() {
     cout << "Contact added.\n";
 }
 
+void editContact() {
+    string name, phone;
+    cout << "Name of contact to edit: ";
+    getline(cin, name);
+    if (!contacts.count(name)) {
+        cout << "Contact not found.\n";
+        return;
+    }
+    cout << "New phone: ";
+    getline(cin, phone);
+    contacts[name] = phone;
+    cout << "Contact updated.\n";
+}
+
+void deleteContact() {
+    string name;
+    cout << "Name of contact to delete: ";
+    getline(cin, name);
+    if (!contacts.count(name)) {
+        cout << "Contact not found.\n";
+        return;
+    }
+    contacts.erase(name);
+    cout << "Contact deleted.\n";
+}
+
 void printContacts() {
     if (contacts.empty()) {
         cout << "No contacts.\n";
         return;
     }
     cout << "--- Contacts (A to Z) ---\n";
-    for (auto& c : contacts)         
+    for (auto& c : contacts)          
         cout << c.first << " : " << c.second << "\n";
+}
+
+void searchContact() {
+    string name;
+    cout << "Name to search: ";
+    getline(cin, name);
+    auto it = contacts.find(name);    
+    if (it == contacts.end())
+        cout << "Contact not found.\n";
+    else
+        cout << it->first << " : " << it->second << "\n";
 }
 
 int main() {
@@ -45,13 +81,15 @@ int main() {
         if (!getline(cin, choice)) break;
 
         if (choice == "1") addContact();
+        else if (choice == "2") editContact();
+        else if (choice == "3") deleteContact();
         else if (choice == "4") printContacts();
+        else if (choice == "5") searchContact();
+        else if (choice == "6") cout << "Coming soon.\n";
         else if (choice == "7") {
             cout << "Goodbye!\n";
             break;
         }
-        else if (choice == "2" || choice == "3" || choice == "5" || choice == "6")
-            cout << "Coming soon.\n";
         else cout << "Invalid choice.\n";
     }
     return 0;
