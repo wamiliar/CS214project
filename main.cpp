@@ -1,10 +1,14 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include <stack>
+#include <utility>
 
 using namespace std;
 
-map<string, string> contacts;  
+map<string, string> contacts;              
+stack<pair<string, string>> deletedStack; 
+
 void addContact() {
     string name, phone;
     cout << "Name: ";
@@ -41,6 +45,7 @@ void deleteContact() {
         cout << "Contact not found.\n";
         return;
     }
+    deletedStack.push({name, contacts[name]}); 
     contacts.erase(name);
     cout << "Contact deleted.\n";
 }
@@ -59,11 +64,22 @@ void searchContact() {
     string name;
     cout << "Name to search: ";
     getline(cin, name);
-    auto it = contacts.find(name);    
+    auto it = contacts.find(name);   
     if (it == contacts.end())
         cout << "Contact not found.\n";
     else
         cout << it->first << " : " << it->second << "\n";
+}
+
+void undoDelete() {
+    if (deletedStack.empty()) {
+        cout << "Nothing to undo.\n";
+        return;
+    }
+    pair<string, string> last = deletedStack.top(); 
+    deletedStack.pop();
+    contacts[last.first] = last.second;
+    cout << "Restored: " << last.first << "\n";
 }
 
 int main() {
@@ -85,7 +101,7 @@ int main() {
         else if (choice == "3") deleteContact();
         else if (choice == "4") printContacts();
         else if (choice == "5") searchContact();
-        else if (choice == "6") cout << "Coming soon.\n";
+        else if (choice == "6") undoDelete();
         else if (choice == "7") {
             cout << "Goodbye!\n";
             break;
