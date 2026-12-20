@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 #include <map>
 #include <stack>
@@ -6,8 +7,29 @@
 
 using namespace std;
 
+const string FILE_NAME = "contacts.txt";
+
 map<string, string> contacts;              
-stack<pair<string, string>> deletedStack; 
+stack<pair<string, string>> deletedStack;  
+void loadContacts() {
+    ifstream file(FILE_NAME);
+    string line;
+    while (getline(file, line)) {
+        int comma = line.find(',');
+        if (comma == -1) continue;
+        string name = line.substr(0, comma);
+        string phone = line.substr(comma + 1);
+        contacts[name] = phone;
+    }
+    cout << "Loaded " << contacts.size() << " contact(s) from " << FILE_NAME << "\n";
+}
+
+void saveContacts() {
+    ofstream file(FILE_NAME);
+    for (auto& c : contacts)
+        file << c.first << "," << c.second << "\n";
+    cout << "Saved " << contacts.size() << " contact(s) to " << FILE_NAME << "\n";
+}
 
 void addContact() {
     string name, phone;
@@ -56,7 +78,7 @@ void printContacts() {
         return;
     }
     cout << "--- Contacts (A to Z) ---\n";
-    for (auto& c : contacts)          
+    for (auto& c : contacts)         
         cout << c.first << " : " << c.second << "\n";
 }
 
@@ -64,7 +86,7 @@ void searchContact() {
     string name;
     cout << "Name to search: ";
     getline(cin, name);
-    auto it = contacts.find(name);   
+    auto it = contacts.find(name);    
     if (it == contacts.end())
         cout << "Contact not found.\n";
     else
@@ -76,13 +98,14 @@ void undoDelete() {
         cout << "Nothing to undo.\n";
         return;
     }
-    pair<string, string> last = deletedStack.top(); 
+    pair<string, string> last = deletedStack.top();  
     deletedStack.pop();
     contacts[last.first] = last.second;
     cout << "Restored: " << last.first << "\n";
 }
 
 int main() {
+    loadContacts();
     string choice;
     while (true) {
         cout << "\n===== Phone Contacts Book =====\n"
@@ -103,6 +126,7 @@ int main() {
         else if (choice == "5") searchContact();
         else if (choice == "6") undoDelete();
         else if (choice == "7") {
+            saveContacts();
             cout << "Goodbye!\n";
             break;
         }
