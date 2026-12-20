@@ -10,7 +10,9 @@ using namespace std;
 const string FILE_NAME = "contacts.txt";
 
 map<string, string> contacts;              
-stack<pair<string, string>> deletedStack;  
+stack<pair<string, string>> deletedStack; 
+
+
 void loadContacts() {
     ifstream file(FILE_NAME);
     string line;
@@ -24,12 +26,14 @@ void loadContacts() {
     cout << "Loaded " << contacts.size() << " contact(s) from " << FILE_NAME << "\n";
 }
 
+
 void saveContacts() {
     ofstream file(FILE_NAME);
     for (auto& c : contacts)
         file << c.first << "," << c.second << "\n";
     cout << "Saved " << contacts.size() << " contact(s) to " << FILE_NAME << "\n";
 }
+
 
 void addContact() {
     string name, phone;
@@ -86,7 +90,7 @@ void searchContact() {
     string name;
     cout << "Name to search: ";
     getline(cin, name);
-    auto it = contacts.find(name);    
+    auto it = contacts.find(name);  
     if (it == contacts.end())
         cout << "Contact not found.\n";
     else
@@ -103,6 +107,7 @@ void undoDelete() {
     contacts[last.first] = last.second;
     cout << "Restored: " << last.first << "\n";
 }
+
 
 int main() {
     loadContacts();
